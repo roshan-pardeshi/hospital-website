@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patients | Admin</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+    <script src="{{ url_for('static', filename='admin.js') }}" defer></script>
+
+    <style>
+        .form-box{
+            background:#fff;
+            padding:15px;
+            margin-bottom:20px;
+            border-radius:6px;
+        }
+
+        .form-box input{
+            padding:8px;
+            margin-right:10px;
+            margin-bottom:10px;
+        }
+
+        .form-box button{
+            padding:8px 15px;
+            background:#2563eb;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+            display:inline-block;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:#fff;
+        }
+
+        th, td{
+            border:1px solid #ddd;
+            padding:8px;
+        }
+
+        th{
+            background:#f4f6f9;
+        }
+    </style>
+</head>
+<body>
+
+<div class="main">
+    <h2>Patients Management</h2>
+
+    <!-- 🔥 ADD PATIENT FORM -->
+    <div class="form-box">
+
+        <input type="text" id="p_name" placeholder="Patient Name">
+        <input type="number" id="p_age" placeholder="Age">
+        <input type="text" id="p_gender" placeholder="Gender">
+        <input type="text" id="p_phone" placeholder="Phone">
+
+        <!-- ✅ BUTTON CONFIRMED -->
+        <button onclick="addPatient()">Add Patient</button>
+
+    </div>
+
+    <!-- PATIENTS TABLE -->
+    <table id="patientsTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Phone</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Doctor Dashboard | Shri Gajanan Hospital</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+
+    <style>
+        body{
+            font-family: Arial;
+            background:#f4f6f9;
+            margin:0;
+        }
+
+        .header{
+            background:#2563eb;
+            color:white;
+            padding:15px;
+        }
+
+        .container{
+            padding:20px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+            margin-bottom:30px;
+        }
+
+        th, td{
+            padding:10px;
+            border:1px solid #ddd;
+            text-align:left;
+        }
+
+        th{
+            background:#f1f5f9;
+        }
+
+        .logout{
+            float:right;
+            color:white;
+            text-decoration:none;
+            font-size:14px;
+        }
+
+        .section-box{
+            background:white;
+            padding:20px;
+            border-radius:8px;
+            margin-bottom:20px;
+        }
+
+        input, textarea{
+            width:100%;
+            padding:8px;
+            margin:5px 0 10px 0;
+        }
+
+        button{
+            padding:8px 15px;
+            background:#2563eb;
+            color:white;
+            border:none;
+            cursor:pointer;
+            border-radius:5px;
+        }
+
+        button:hover{
+            background:#1d4ed8;
+        }
+
+        .complete{
+            background:#16a34a;
+        }
+
+        .cancel{
+            background:#dc2626;
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <h2 style="display:inline;">👨‍⚕️ Doctor Dashboard</h2>
+    <a href="/logout" class="logout">Logout</a>
+</div>
+
+<div class="container">
+
+    <!-- ================= APPOINTMENTS ================= -->
+    <div class="section-box">
+        <h3>My Appointments</h3>
+
+        <table id="doctorAppointments">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Patient</th>
+                    <th>Date & Time</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Loaded by JS -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ================= ADD SCHEME ================= -->
+    <div class="section-box">
+        <h3>🎁 Add New Scheme</h3>
+
+        <input type="text" id="scheme_title" placeholder="Scheme Title">
+        <input type="text" id="scheme_discount" placeholder="Discount (e.g. 20%)">
+        <input type="date" id="scheme_valid">
+        <textarea id="scheme_desc" rows="3" placeholder="Description"></textarea>
+
+        <button onclick="addScheme()">Add Scheme</button>
+    </div>
+
+</div>
+
+<script>
+
+// ================= LOAD APPOINTMENTS =================
+function loadDoctorAppointments(){
+
+    fetch("/api/appointments/doctor")
+    .then(res => {
+        if(!res.ok){
+            throw new Error("Unauthorized");
+        }
+        return res.json();
+    })
+    .then(data => {
+
+        const tbody = document.querySelector("#doctorAppointments tbody");
+        tbody.innerHTML = "";
+
+        if(data.length === 0){
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="5" style="text-align:center;">
+                        No Appointments Found
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        data.forEach(a => {
+
+            const formattedDate = new Date(a.appointment_date).toLocaleString();
+
+            tbody.innerHTML += `
+                <tr>
+                    <td>${a.id}</td>
+                    <td>${a.patient_name}</td>
+                    <td>${formattedDate}</td>
+                    <td>${a.status}</td>
+                    <td>
+                        ${
+                            a.status === "Pending"
+                            ? `
+                                <button class="complete"
+                                    onclick="updateStatus(${a.id}, 'Completed')">
+                                    Complete
+                                </button>
+                                <button class="cancel"
+                                    onclick="updateStatus(${a.id}, 'Cancelled')">
+                                    Cancel
+                                </button>
+                              `
+                            : "-"
+                        }
+                    </td>
+                </tr>
+            `;
+        });
+
+    })
+    .catch(err => {
+        console.error(err);
+        alert("Session expired");
+        window.location.href="/doctor/login";
+    });
+}
+
+// ================= UPDATE STATUS =================
+function updateStatus(id, status){
+
+    fetch(`/api/appointments/doctor/update/${id}`, {
+        method:"PUT",
+        headers:{ "Content-Type":"application/json" },
+        body: JSON.stringify({ status:status })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.success){
+            loadDoctorAppointments();
+        }
+    });
+}
+
+// ================= ADD SCHEME =================
+function addScheme(){
+
+    const title = document.getElementById("scheme_title").value;
+    const desc = document.getElementById("scheme_desc").value;
+    const discount = document.getElementById("scheme_discount").value;
+    const valid = document.getElementById("scheme_valid").value;
+
+    if(!title || !desc || !discount || !valid){
+        alert("All fields required");
+        return;
+    }
+
+    fetch("/api/schemes/", {
+        method:"POST",
+        headers:{ "Content-Type":"application/json" },
+        body: JSON.stringify({
+            title:title,
+            description:desc,
+            discount:discount,
+            valid_till:valid
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.success){
+            alert("Scheme Added Successfully 🎉");
+            document.getElementById("scheme_title").value="";
+            document.getElementById("scheme_desc").value="";
+            document.getElementById("scheme_discount").value="";
+            document.getElementById("scheme_valid").value="";
+        }else{
+            alert("Error adding scheme");
+        }
+    });
+}
+
+// AUTO LOAD
+document.addEventListener("DOMContentLoaded", loadDoctorAppointments);
+
+</script>
+
+</body>
+</html>

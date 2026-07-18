@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Hospital</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <script src="{{ url_for('static', filename='admin.js') }}" defer></script>
+
+    <style>
+        .notification-bell {
+            position: relative;
+            cursor: pointer;
+            margin-right: 20px;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -10px;
+            background: red;
+            color: white;
+            border-radius: 50%;
+            padding: 3px 7px;
+            font-size: 12px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar" id="sidebar">
+    <h2><i class="fa fa-hospital"></i> Admin Panel</h2>
+
+    <a href="/dashboard"><i class="fa fa-home"></i> Dashboard</a>
+    <a href="/schemes"><i class="fa fa-file-medical"></i> Schemes</a>
+    <a href="/appointments"><i class="fa fa-calendar-check"></i> Appointments</a>
+    <a href="/admin/doctors"><i class="fa fa-user-doctor"></i> Doctors</a>
+    <a href="/patients"><i class="fa fa-bed"></i> Patients</a>
+    <a href="/messages">Messages</a>
+    <a href="/logout" class="logout"><i class="fa fa-right-from-bracket"></i> Logout</a>
+</div>
+
+<!-- Main Content -->
+<div class="main">
+
+    <div class="topbar">
+        <button class="menu-btn" onclick="toggleSidebar()">
+            <i class="fa fa-bars"></i>
+        </button>
+
+        <!-- 🔔 Notification Bell -->
+        <div class="notification-bell" onclick="goToAppointments()">
+            <i class="fa fa-bell fa-2x"></i>
+            <span class="notification-badge" id="notificationCount">0</span>
+        </div>
+
+        <div class="profile">
+            <i class="fa fa-user-circle fa-2x"></i>
+        </div>
+    </div>
+
+    <div class="header">
+        <h2>Welcome Admin 👋</h2>
+        <p>Hospital Management System Dashboard</p>
+    </div>
+
+    <!-- Cards -->
+    <div class="cards">
+
+        <div class="card doctor">
+            <i class="fa fa-user-doctor fa-2x"></i>
+            <h3>Total Doctors</h3>
+            <p id="d_count">0</p>
+        </div>
+
+        <div class="card patient">
+            <i class="fa fa-bed fa-2x"></i>
+            <h3>Total Patients</h3>
+            <p id="p_count">0</p>
+        </div>
+
+        <div class="card appointment">
+            <i class="fa fa-calendar-check fa-2x"></i>
+            <h3>Appointments</h3>
+            <p id="a_count">0</p>
+        </div>
+
+        <div class="card today">
+            <i class="fa fa-file-medical fa-2x"></i>
+            <h3>Today’s Appointments</h3>
+            <p id="t_count">0</p>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function checkNewAppointments(){
+    fetch("/admin/new_appointments")
+    .then(res => res.json())
+    .then(data => {
+        let badge = document.getElementById("notificationCount");
+
+        if(data.new_count > 0){
+            badge.style.display = "inline-block";
+            badge.innerText = data.new_count;
+        } else {
+            badge.style.display = "none";
+        }
+    });
+}
+
+function goToAppointments(){
+    fetch("/admin/mark_seen", { method: "POST" })
+    .then(() => {
+        window.location.href = "/appointments";
+    });
+}
+
+setInterval(checkNewAppointments, 5000);
+checkNewAppointments();
+</script>
+
+</body>
+</html>

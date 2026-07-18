@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Doctors | Shri Gajanan Hospital</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">🏥 Shri Gajanan Hospital</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/doctors">Doctors</a>
+        <a href="/services">Services</a>
+        <a href="/schemes">Schemes</a>
+        <a href="/contact">Contact</a>
+    </nav>
+</header>
+
+<!-- DOCTORS SECTION -->
+<section class="section">
+    <h2>Our Doctors</h2>
+
+    <div class="card-container" id="doctorList">
+        <!-- 🔥 JS will load doctors here -->
+    </div>
+</section>
+
+<section class="section gray">
+    <h2>Note</h2>
+    <p style="text-align:center;">
+        Doctor availability is updated daily by hospital administration.
+    </p>
+</section>
+
+<footer class="footer">
+    <p>© 2026 Shri Gajanan Hospital | All Rights Reserved</p>
+</footer>
+
+<script>
+function loadPublicDoctors(){
+    fetch("/api/doctors/")
+    .then(res => res.json())
+    .then(data => {
+        const container = document.getElementById("doctorList");
+        container.innerHTML = "";
+
+        data.forEach(doc => {
+
+            let statusClass = "card";
+            let statusText = "🟢 Available";
+
+            if(doc.status === "Not Available"){
+                statusClass = "card not-available";
+                statusText = "🔴 Not Available";
+            }
+            else if(doc.status === "On Leave"){
+                statusClass = "card";
+                statusText = "🟡 On Leave";
+            }
+
+            container.innerHTML += `
+                <div class="${statusClass}">
+                    <h3>${doc.name}</h3>
+                    <p>${doc.specialization}</p>
+                    <p>Time: ${doc.timing || "10 AM - 5 PM"}</p>
+                    <span class="status">${statusText}</span>
+                </div>
+            `;
+        });
+    });
+}
+
+document.addEventListener("DOMContentLoaded", loadPublicDoctors);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login | Shri Gajanan Hospital</title>
+
+<style>
+
+/* ===== Background Gradient ===== */
+body{
+    margin:0;
+    padding:0;
+    font-family: 'Segoe UI', sans-serif;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+}
+
+/* ===== Glass Card ===== */
+.section{
+    width:350px;
+    padding:40px;
+    border-radius:20px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    box-shadow:0 8px 32px rgba(0,0,0,0.3);
+    text-align:center;
+    color:white;
+    animation: fadeIn 1s ease-in-out;
+}
+
+/* Title */
+.section h2{
+    margin-bottom:25px;
+    font-weight:600;
+    letter-spacing:1px;
+}
+
+/* Inputs */
+.appointment-form input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    outline:none;
+    border-radius:10px;
+    background:rgba(255,255,255,0.2);
+    color:white;
+    font-size:15px;
+    transition:0.3s;
+}
+
+.appointment-form input::placeholder{
+    color:#ddd;
+}
+
+.appointment-form input:focus{
+    background:rgba(255,255,255,0.3);
+    box-shadow:0 0 10px #00c6ff;
+}
+
+/* Button */
+.btn{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    background: linear-gradient(90deg,#00c6ff,#0072ff);
+    color:white;
+    transition:0.4s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 20px rgba(0,198,255,0.5);
+}
+
+/* Message */
+#msg{
+    margin-top:15px;
+    font-size:14px;
+    color:#ff6b6b;
+}
+
+/* Animation */
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(-20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Responsive */
+@media(max-width:400px){
+    .section{
+        width:90%;
+        padding:30px;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<section class="section">
+  <h2>Admin Login</h2>
+
+  <form class="appointment-form" id="loginForm">
+    <input type="text" id="username" placeholder="Username" required>
+    <input type="password" id="password" placeholder="Password" required>
+    <button type="submit" class="btn">Login</button>
+  </form>
+
+  <p id="msg"></p>
+</section>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  fetch("/admin/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      username: document.getElementById("username").value,
+      password: document.getElementById("password").value
+    })
+  })
+  .then(res => {
+    if (!res.ok) throw "Invalid";
+    return res.json();
+  })
+  .then(data => {
+    if (data.success) {
+      window.location.href = "/dashboard";
+    } else {
+      document.getElementById("msg").innerText = "Invalid login!";
+    }
+  })
+  .catch(() => {
+    document.getElementById("msg").innerText = "Invalid login!";
+  });
+});
+</script>
+
+</body>
+</html>

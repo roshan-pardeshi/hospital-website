@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Us | Shri Gajanan Hospital</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        body{
+            background:#f4f6f9;
+            font-family: Arial, sans-serif;
+            margin:0;
+        }
+
+        .section{
+            padding:60px 20px;
+            display:flex;
+            justify-content:center;
+        }
+
+        .contact-card{
+            background:white;
+            width:100%;
+            max-width:600px;
+            padding:40px;
+            border-radius:12px;
+            box-shadow:0 10px 30px rgba(0,0,0,0.08);
+            animation:fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn{
+            from{opacity:0; transform:translateY(20px);}
+            to{opacity:1; transform:translateY(0);}
+        }
+
+        .contact-card h2{
+            text-align:center;
+            margin-bottom:30px;
+            color:#1e293b;
+        }
+
+        .input-group{
+            margin-bottom:18px;
+        }
+
+        .input-group label{
+            display:block;
+            margin-bottom:6px;
+            font-size:14px;
+            color:#475569;
+        }
+
+        .input-group input,
+        .input-group textarea{
+            width:100%;
+            padding:10px;
+            border:1px solid #cbd5e1;
+            border-radius:6px;
+            font-size:14px;
+            transition:0.3s;
+        }
+
+        .input-group input:focus,
+        .input-group textarea:focus{
+            border-color:#2563eb;
+            outline:none;
+            box-shadow:0 0 5px rgba(37,99,235,0.3);
+        }
+
+        .submit-btn{
+            width:100%;
+            padding:12px;
+            background:#2563eb;
+            color:white;
+            border:none;
+            border-radius:6px;
+            font-size:15px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .submit-btn:hover{
+            background:#1d4ed8;
+        }
+
+        .success-msg{
+            margin-top:15px;
+            text-align:center;
+            color:#16a34a;
+            font-weight:bold;
+        }
+
+        .error-msg{
+            margin-top:15px;
+            text-align:center;
+            color:#dc2626;
+            font-weight:bold;
+        }
+
+        @media(max-width:480px){
+            .contact-card{
+                padding:25px;
+                margin:10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">🏥 Shri Gajanan Hospital</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/doctors">Doctors</a>
+        <a href="/services">Services</a>
+        <a href="/schemes">Schemes</a>
+        <a href="/contact">Contact</a>
+    </nav>
+</header>
+
+<section class="section">
+
+    <div class="contact-card">
+        <h2>📞 Contact Us</h2>
+
+        <form id="contactForm">
+
+            <div class="input-group">
+                <label>Your Name</label>
+                <input type="text" id="name" required>
+            </div>
+
+            <div class="input-group">
+                <label>Your Email</label>
+                <input type="email" id="email" required>
+            </div>
+
+            <div class="input-group">
+                <label>Subject</label>
+                <input type="text" id="subject">
+            </div>
+
+            <div class="input-group">
+                <label>Your Message</label>
+                <textarea id="message" rows="4" required></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Send Message
+            </button>
+
+            <p id="responseMsg"></p>
+
+        </form>
+    </div>
+
+</section>
+
+<footer class="footer">
+    © 2026 Shri Gajanan Hospital | All Rights Reserved
+</footer>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const response = document.getElementById("responseMsg");
+    response.className = "";
+    response.innerText = "";
+
+    const data = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        subject: document.getElementById("subject").value,
+        message: document.getElementById("message").value
+    };
+
+    fetch("/api/contact/", {
+        method:"POST",
+        headers:{ "Content-Type":"application/json" },
+        body: JSON.stringify(data)
+    })
+    .then(res => res.json())
+    .then(result => {
+        if(result.success){
+            response.className = "success-msg";
+            response.innerText = "Message sent successfully! ✅";
+            document.getElementById("contactForm").reset();
+        } else {
+            response.className = "error-msg";
+            response.innerText = "Error sending message.";
+        }
+    })
+    .catch(()=>{
+        response.className = "error-msg";
+        response.innerText = "Server Error.";
+    });
+});
+</script>
+
+</body>
+</html>

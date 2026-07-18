@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Book Appointment | Shri Gajanan Hospital</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="/assets/css/style.css">
+
+<style>
+body{
+    background:#f4f6f9;
+    margin:0;
+    font-family: Arial, sans-serif;
+}
+
+.section{
+    padding:60px 20px;
+    display:flex;
+    justify-content:center;
+}
+
+.appointment-card{
+    background:white;
+    width:100%;
+    max-width:650px;
+    padding:40px;
+    border-radius:12px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    animation:fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.appointment-card h2{
+    text-align:center;
+    margin-bottom:30px;
+    color:#1e293b;
+}
+
+.input-group{
+    margin-bottom:18px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:6px;
+    font-size:14px;
+    color:#475569;
+}
+
+.input-group input,
+.input-group select,
+.input-group textarea{
+    width:100%;
+    padding:10px;
+    border:1px solid #cbd5e1;
+    border-radius:6px;
+    font-size:14px;
+}
+
+.submit-btn{
+    width:100%;
+    padding:12px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.submit-btn:hover{
+    background:#1d4ed8;
+}
+
+.success-message{
+    text-align:center;
+    padding:15px;
+    margin-top:20px;
+    background:#dcfce7;
+    color:#166534;
+    border-radius:6px;
+    display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">🏥 Shri Gajanan Hospital</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/doctors">Doctors</a>
+        <a href="/services">Services</a>
+        <a href="/schemes">Schemes</a>
+        <a href="/contact">Contact</a>
+    </nav>
+</header>
+
+<section class="section">
+<div class="appointment-card">
+
+<h2>📅 Book an Appointment</h2>
+
+<form onsubmit="bookAppointment(event)">
+
+<div class="input-group">
+<label>Patient Name</label>
+<input type="text" id="patient_name" required>
+</div>
+
+<div class="input-group">
+<label>Mobile Number</label>
+<input type="tel" id="mobile" required>
+</div>
+
+<div class="input-group">
+<label>Email (for confirmation)</label>
+<input type="email" id="email">
+</div>
+<div class="input-group">
+    <label>Age</label>
+    <input type="number" id="age" required>
+</div>
+
+<div class="input-group">
+    <label>Gender</label>
+    <select id="gender" required>
+        <option value="">-- Select Gender --</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+    </select>
+</div>
+
+<div class="input-group">
+<label>Select Doctor</label>
+<select id="doctor_id" required>
+<option value="">-- Select Doctor --</option>
+</select>
+</div>
+
+<div class="input-group">
+<label>Appointment Date</label>
+<input type="date" id="date" required>
+</div>
+
+<div class="input-group">
+<label>Problem Description</label>
+<textarea id="problem" rows="4"></textarea>
+</div>
+
+<button type="submit" class="submit-btn">
+Submit Appointment
+</button>
+
+</form>
+
+<div class="success-message" id="successBox"></div>
+
+</div>
+</section>
+
+<footer class="footer">
+<p>© 2026 Shri Gajanan Hospital | All Rights Reserved</p>
+</footer>
+
+<script>
+// 🔹 Load Doctors
+fetch("/api/doctors")
+.then(res => res.json())
+.then(data => {
+    const select = document.getElementById("doctor_id");
+    data.forEach(doc => {
+        select.innerHTML += `<option value="${doc.id}">${doc.name}</option>`;
+    });
+});
+
+// 🔹 Book Appointment
+function bookAppointment(e){
+    e.preventDefault();
+
+    const patient_name = document.getElementById("patient_name").value;
+    const patient_email = document.getElementById("email").value;
+    const doctor_id = document.getElementById("doctor_id").value;
+    const appointment_date = document.getElementById("date").value;
+
+    fetch("/api/appointments/public", {
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body: JSON.stringify({
+            patient_name,
+            patient_email,
+            doctor_id,
+            appointment_date
+        })
+    })
+    .then(res=>res.json())
+    .then(data=>{
+        if(data.success){
+            document.getElementById("successBox").style.display="block";
+            document.getElementById("successBox").innerHTML =
+                "✅ Appointment Booked Successfully! <br> Your Appointment ID: <b>" 
+                + data.appointment_id + "</b><br>Check your email for confirmation.";
+        } else {
+            alert("Error booking appointment");
+        }
+    })
+    .catch(err=>{
+        alert("Server Error");
+    });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointments | Admin</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+
+    <style>
+        .page-wrapper{
+            padding:30px;
+        }
+
+        .page-title{
+            font-size:24px;
+            margin-bottom:20px;
+            color:#1e293b;
+        }
+
+        .form-card{
+            background:white;
+            padding:20px;
+            border-radius:12px;
+            box-shadow:0 5px 20px rgba(0,0,0,0.05);
+            margin-bottom:25px;
+        }
+
+        .form-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+            gap:15px;
+        }
+
+        select, input{
+            padding:8px;
+            border-radius:6px;
+            border:1px solid #e2e8f0;
+            outline:none;
+        }
+
+        button.add-btn{
+            background:#2563eb;
+            color:white;
+            border:none;
+            border-radius:6px;
+            padding:8px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        button.add-btn:hover{
+            background:#1e40af;
+        }
+
+        .table-card{
+            background:white;
+            padding:20px;
+            border-radius:12px;
+            box-shadow:0 5px 20px rgba(0,0,0,0.05);
+            overflow-x:auto;
+        }
+
+        @media(max-width:768px){
+            .page-wrapper{
+                padding:15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="main">
+    <div class="page-wrapper">
+
+        <h2 class="page-title">📅 Appointments Management</h2>
+
+        <!-- ADD APPOINTMENT FORM -->
+        <div class="form-card">
+            <div class="form-grid">
+                <select id="a_patient"></select>
+                <select id="a_doctor"></select>
+                <input type="date" id="a_date">
+
+                <select id="a_status">
+                    <option value="Pending">Pending</option>
+                    <option value="Confirmed">Confirmed</option>
+                </select>
+
+                <button class="add-btn" onclick="addAppointment()">
+                    ➕ Add Appointment
+                </button>
+            </div>
+        </div>
+
+        <!-- APPOINTMENT TABLE -->
+        <div class="table-card">
+            <table id="appointmentsTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+<!-- ✅ JS FILE BODY END LA LOAD KAR -->
+<script src="{{ url_for('static', filename='admin.js') }}"></script>
+
+</body>
+</html>

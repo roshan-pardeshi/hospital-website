@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | Shri Gajanan Hospital</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+/* HEADER */
+.header{
+    background:linear-gradient(45deg,#0f172a,#1e293b);
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+/* NAV */
+.nav{
+    background:#111827;
+    padding:12px;
+    text-align:center;
+}
+
+.nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 15px;
+    font-weight:500;
+    transition:0.3s;
+}
+
+.nav a:hover{
+    color:#ffd700;
+}
+
+/* HERO SECTION */
+.hero{
+    height:50vh;
+    background:url('/assets/images/hospital-bg.jpg') no-repeat center center/cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    color:white;
+    text-align:center;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.7);
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    animation:fadeUp 1.5s ease;
+}
+
+.hero h1{
+    font-size:48px;
+    margin-bottom:10px;
+}
+
+.hero p{
+    font-size:18px;
+}
+
+/* CONTAINER */
+.container{
+    padding:60px 10%;
+}
+
+/* CARD STYLE */
+.section{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+    margin-bottom:40px;
+    transition:0.4s;
+}
+
+.section:hover{
+    transform:translateY(-5px);
+}
+
+.section h2{
+    margin-bottom:15px;
+    color:#0ea5e9;
+}
+
+/* FACILITIES GRID */
+.facilities{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.facility-card{
+    background:linear-gradient(45deg,#0ea5e9,#38bdf8);
+    color:white;
+    padding:20px;
+    border-radius:12px;
+    text-align:center;
+    transition:0.3s;
+}
+
+.facility-card:hover{
+    transform:scale(1.05);
+}
+
+/* FOOTER */
+.footer{
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+/* ANIMATION */
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>Shri Gajanan Hospital</h1>
+    <p>Compassionate Care | Advanced Treatment | Trusted Service</p>
+</div>
+
+<div class="nav">
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+    <a href="/doctors">Doctors</a>
+    <!-- <a href="/appointments">Appointments</a> -->
+    <a href="/contact">Contact</a>
+</div>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>About Shri Gajanan Hospital</h1>
+        <p>Providing Trusted Healthcare With Modern Technology</p>
+    </div>
+</section>
+
+<div class="container">
+
+    <div class="section">
+        <h2>🏥 About Our Hospital</h2>
+        <p>
+            Shri Gajanan Hospital is dedicated to providing high-quality healthcare 
+            services with advanced medical technology and experienced professionals.
+            We ensure patient comfort, safety, and fast recovery through modern treatment methods.
+        </p>
+    </div>
+
+    <div class="section">
+        <h2>🎯 Our Mission</h2>
+        <p>
+            To deliver compassionate and affordable healthcare services with honesty,
+            integrity, and medical excellence.
+        </p>
+    </div>
+
+    <div class="section">
+        <h2>🌟 Our Vision</h2>
+        <p>
+            To become a trusted and leading healthcare provider by continuously improving
+            patient care standards and medical innovation.
+        </p>
+    </div>
+
+    <div class="section">
+        <h2>💡 Our Facilities</h2>
+        <div class="facilities">
+            <div class="facility-card">🚑 24/7 Emergency Services</div>
+            <div class="facility-card">🛏 Modern ICU & NICU</div>
+            <div class="facility-card">🔬 Advanced Laboratory</div>
+            <div class="facility-card">💊 Pharmacy Services</div>
+            <div class="facility-card">👨‍⚕ Experienced Specialists</div>
+            <div class="facility-card">🏥 Advanced Operation Theater</div>
+        </div>
+    </div>
+
+</div>
+
+<div class="footer">
+    © 2026 Shri Gajanan Hospital | All Rights Reserved
+</div>
+
+</body>
+</html>

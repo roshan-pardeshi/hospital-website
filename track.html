@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Track Appointment | Shri Gajanan Hospital</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    display:flex;
+    flex-direction:column;
+}
+
+/* Header */
+.header{
+    padding:20px;
+    text-align:center;
+    color:white;
+    font-size:22px;
+    font-weight:600;
+    letter-spacing:1px;
+}
+
+/* Main Box */
+.track-box{
+    max-width:420px;
+    margin:auto;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 8px 32px rgba(0,0,0,0.3);
+    text-align:center;
+    color:white;
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+.track-box h2{
+    margin-bottom:25px;
+    font-weight:600;
+}
+
+/* Input */
+input{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:30px;
+    outline:none;
+    margin-bottom:20px;
+    font-size:14px;
+}
+
+/* Button */
+.btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:30px;
+    background: linear-gradient(90deg,#00c6ff,#0072ff);
+    color:white;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s ease;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Result Box */
+.status-box{
+    margin-top:25px;
+    padding:20px;
+    border-radius:15px;
+    font-weight:500;
+    animation: slideUp 0.5s ease-in-out;
+}
+
+.Pending{ background:#fff3cd; color:#856404; }
+.Completed{ background:#d4edda; color:#155724; }
+.Cancelled{ background:#f8d7da; color:#721c24; }
+
+/* Footer */
+.footer{
+    text-align:center;
+    padding:15px;
+    color:white;
+    font-size:13px;
+    margin-top:auto;
+}
+
+/* Animations */
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes slideUp{
+    from{opacity:0; transform:translateY(15px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* Responsive */
+@media(max-width:500px){
+    .track-box{
+        margin:20px;
+        padding:30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    🏥 Shri Gajanan Hospital
+</header>
+
+<div class="track-box">
+    <h2>Track Your Appointment</h2>
+
+    <input type="number" id="appointment_id"
+           placeholder="Enter Appointment ID">
+
+    <button onclick="trackAppointment()" class="btn">
+        Check Status
+    </button>
+
+    <div id="result"></div>
+</div>
+
+<footer class="footer">
+    © 2026 Shri Gajanan Hospital | All Rights Reserved
+</footer>
+
+<script>
+function trackAppointment(){
+
+    const id = document.getElementById("appointment_id").value;
+
+    if(!id){
+        alert("Enter Appointment ID");
+        return;
+    }
+
+    fetch("/api/appointments/track/" + id)
+    .then(res => res.json())
+    .then(data => {
+
+        const result = document.getElementById("result");
+
+        if(data.success === false){
+            result.innerHTML = "<p style='color:#ff6b6b;'>Invalid Appointment ID</p>";
+            return;
+        }
+
+        result.innerHTML = `
+            <div class="status-box ${data.status}">
+                <strong>Appointment Date:</strong> ${data.appointment_date}<br><br>
+                <strong>Status:</strong> ${data.status}
+            </div>
+        `;
+    })
+    .catch(() => {
+        alert("Server Error");
+    });
+}
+</script>
+
+</body>
+</html>

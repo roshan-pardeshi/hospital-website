@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shri Gajanan Hospital</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:linear-gradient(to right,#f0f9ff,#e0f2fe);
+    overflow-x:hidden;
+}
+
+/* ===== HEADER ===== */
+.header{
+    position:fixed;
+    width:100%;
+    top:0;
+    left:0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 8%;
+    background:rgba(15,23,42,0.8);
+    backdrop-filter:blur(12px);
+    z-index:1000;
+    transition:0.3s;
+}
+
+.header.scrolled{
+    background:#e3dedb;
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+.logo{
+    color:white;
+    font-size:22px;
+    font-weight:700;
+}
+
+/* NAVBAR */
+nav{
+    display:flex;
+    gap:18px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:500;
+    position:relative;
+}
+
+nav a::after{
+    content:"";
+    position:absolute;
+    width:0%;
+    height:2px;
+    left:0;
+    bottom:-5px;
+    background:white;
+    transition:0.3s;
+}
+
+nav a:hover::after{
+    width:100%;
+}
+
+/* MOBILE MENU */
+.menu-toggle{
+    display:none;
+    font-size:26px;
+    color:white;
+    cursor:pointer;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+    url('/assets/images/hospital-bg.jpeg') no-repeat center/cover;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    padding:20px;
+}
+
+.hero h1{
+    font-size:48px;
+    animation:fadeUp 1s ease;
+}
+
+.hero p{
+    margin:20px 0;
+    font-size:20px;
+}
+
+.btn{
+    padding:12px 35px;
+    background:linear-gradient(45deg,#0ea5e9,#0284c7);
+    color:white;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+}
+
+/* SECTION */
+section{
+    padding:100px 8%;
+}
+
+section h2{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:32px;
+    color:#0f172a;
+}
+
+#doctorList{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+/* CARD */
+.card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    text-align:center;
+    transition:0.4s;
+    opacity:0;
+    transform:translateY(50px);
+}
+
+.card.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.card:hover{
+    transform:translateY(-10px) scale(1.04);
+}
+
+.card h3{
+    color:#0284c7;
+}
+
+/* FOOTER */
+.footer{
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+/* ANIMATION */
+@keyframes fadeUp{
+    from{opacity:0;transform:translateY(30px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+    nav{
+        position:absolute;
+        top:70px;
+        right:-100%;
+        flex-direction:column;
+        background:#0f172a;
+        width:220px;
+        padding:20px;
+        transition:0.4s;
+        border-radius:10px;
+    }
+
+    nav.active{
+        right:20px;
+    }
+
+    .menu-toggle{
+        display:block;
+    }
+}
+.hero h2{
+    color: #f26806;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+</style>
+</head>
+<body>
+
+<header class="header" id="header">
+    <div class="logo">🏥 Shri Gajanan Hospital</div>
+    <div class="menu-toggle" id="menuToggle">☰</div>
+    <nav id="navMenu">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/schemes">Schemes</a>
+        <a href="/services">Services</a>
+        <!-- <a href="/schemes">Schemes</a> -->
+        <a href="/admin/login">Doctors</a>
+        <a href="/doctor/login">Doctor Login</a>
+        <a href="/track">Track</a>
+        <a href="/contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Welcome to Shri Gajanan Hospital</h2>
+    <h1>Your Health, Our Priority</h1>
+    <p>24x7 Advanced Care with Experienced Doctors</p>
+    <a href="/appointment" class="btn">Book Appointment</a>
+</section>
+
+<section>
+    <h2>Our Expert Doctors</h2>
+    <div id="doctorList"></div>
+</section>
+
+<footer class="footer">
+    © 2026 Shri Gajanan Hospital | All Rights Reserved
+</footer>
+
+<script>
+
+/* ===== NAVBAR TOGGLE ===== */
+const toggle = document.getElementById("menuToggle");
+const nav = document.getElementById("navMenu");
+
+toggle.addEventListener("click",()=>{
+    nav.classList.toggle("active");
+});
+
+/* ===== HEADER COLOR CHANGE ON SCROLL ===== */
+window.addEventListener("scroll",()=>{
+    document.getElementById("header")
+    .classList.toggle("scrolled",window.scrollY>50);
+});
+
+/* ===== LOAD DOCTORS ===== */
+function loadPublicDoctors(){
+    fetch("/api/doctors")
+    .then(res => res.json())
+    .then(data => {
+        const container = document.getElementById("doctorList");
+        container.innerHTML = "";
+
+        data.forEach((doc)=>{
+            const card = document.createElement("div");
+            card.classList.add("card");
+            card.innerHTML = `
+                <h3>${doc.name}</h3>
+                <p><b>Specialization:</b> ${doc.specialization}</p>
+                <p><b>Contact:</b> ${doc.phone}</p>
+            `;
+            container.appendChild(card);
+
+            observer.observe(card);
+        });
+    });
+}
+
+/* ===== SCROLL ANIMATION USING INTERSECTION OBSERVER ===== */
+const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.classList.add("show");
+        }
+    });
+},{threshold:0.2});
+
+document.addEventListener("DOMContentLoaded", loadPublicDoctors);
+
+</script>
+
+</body>
+</html>
