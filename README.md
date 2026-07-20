@@ -65,6 +65,8 @@ The Hospital Management System is designed to simplify hospital operations by al
 
 ---
 
+i have use multiple apis in this project to swolved multiple problem and eassyshow it 
+
 ## 📂 Project Structure
 
 ```text
